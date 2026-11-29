@@ -2,19 +2,7 @@
   <section class="section project-page">
     <div class="container">
       <a class="project-page__back" :href="`${homePath}#project`">
-        <svg
-          aria-hidden="true"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M19 12H5M11 6l-6 6 6 6" />
-        </svg>
+        <ArrowIcon direction="left" :size="14" :stroke-width="1.6" />
         <span>{{ $t('project.page-back') }}</span>
       </a>
 
@@ -44,6 +32,7 @@ import { computed } from 'vue'
 
 import type { Project } from '@/types/Project'
 
+import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import ProjectCase from '@/components/ProjectCase/ProjectCase.vue'
 import { useMessageList } from '@/composables/message-list'
 import { CASES } from '@/data/cases'

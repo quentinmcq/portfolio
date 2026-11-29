@@ -62,19 +62,7 @@
         <div class="hero__cta hero-enter" style="--enter-delay: 440ms">
           <a class="hero-btn hero-btn--primary" href="#project">
             <span>{{ $t('header.cta-work') }}</span>
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <ArrowIcon direction="right" :size="14" :stroke-width="1.6" />
           </a>
           <a class="hero-btn hero-btn--ghost" href="#contact">
             <span>{{ $t('contact.main-title') }}</span>
@@ -86,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import AsciiBackdrop from '@/components/AsciiBackdrop/AsciiBackdrop.vue'
 import { useWerewolf } from '@/composables/werewolf'
 

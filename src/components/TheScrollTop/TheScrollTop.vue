@@ -7,25 +7,14 @@
     type="button"
     @click="scrollToTop"
   >
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.4"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M12 19V5M6 11l6-6 6 6" />
-    </svg>
+    <ArrowIcon direction="up" :size="16" :stroke-width="1.4" />
   </button>
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
+import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import { useScrollHide } from '@/composables/scroll-hide'
 import { useWindowScroll } from '@/composables/window-scroll'
 
