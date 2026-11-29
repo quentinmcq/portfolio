@@ -4,27 +4,28 @@ Personal site at [quentin-macq.dev](https://quentin-macq.dev/) — hosted on **C
 
 ## Stack
 
-- **Vue** + **TypeScript** — single-page portfolio, prerendered at build time
+- **Vue** + **TypeScript** — prerendered to static HTML at build time
 - **vite-plus** (`vp`) — build, dev server, lint, format, typecheck in one tool
 - **Bun** runtime + package manager
 - **Vue-i18n** — fr/en, one prerendered document per language (`/` and `/en/`, linked by `hreflang`), plus one page per project (`/projets/<slug>/`, `/en/projects/<slug>/`)
-- **`/llms.txt`** — Markdown digest of the site, written at build time from the English messages
+- **Build-time SEO** — `sitemap.xml`, JSON-LD (`Person`, `WebSite`) and `/llms.txt`, a Markdown digest written from the English messages
 - **Sass embedded**
 - No UI framework — custom components throughout
 
 ## Quality
 
 - `vp check` — format, lint and typecheck in one pass
-- **Vitest** — locale parity (fr/en keys and shapes), case studies coverage, syntax highlighter
-- **Playwright** — prerendered documents, language switch, theme, mobile menu, anchor navigation
-- **axe-core** — WCAG 2.2 AA on four scenarios (fr, en, light theme, mobile menu open), zero violation
+- **Vitest** — locale parity (fr/en keys and shapes), case studies coverage, path parsing (language + project), Halloween week detection
+- **Playwright** — prerendered documents and project pages, sitemap, `/llms.txt`, language switch, theme, mobile menu, anchor navigation, content shown when the app module fails to load
+- **axe-core** — WCAG 2.2 AA on the fr and en home pages, two project pages, the light theme and the open mobile menu, zero violation
 - **GitHub Actions** — the whole set runs on every pull request, including Renovate's
 
 ## Cloudflare
 
-- `worker/index.ts` — serves the static build and `/api/presence` (live visitor count)
-- `worker/presence.ts` — `PresenceCounter` Durable Object using the WebSocket hibernation API: same-origin handshakes only, 100 sockets at most, count broadcasts coalesced over one second
+- `worker/index.ts` — serves the static build and `/api/presence` (live visitor count), refusing cross-origin handshakes
+- `worker/presence.ts` — `PresenceCounter` Durable Object using the WebSocket hibernation API: 100 sockets at most, count broadcasts coalesced over one second
 - `wrangler.jsonc` — routes, bindings (`PRESENCE`), static assets
+- `public/_headers` — security headers and CSP; `script-src` pins the inline theme/locale script of `index.html` by its sha256, and `bun run build` fails with the expected hash when that script changes
 
 No secrets required: contact goes through a plain `mailto:` link.
 
