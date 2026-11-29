@@ -139,7 +139,6 @@ img {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-// Should the app module never start (blocked, failed to load, crashed), the content shows anyway.
 .js:not(.reveal-armed) [data-reveal] {
   animation: reveal-fallback 1ms 3s forwards;
 }

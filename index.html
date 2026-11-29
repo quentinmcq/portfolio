@@ -10,7 +10,6 @@
       document.documentElement.classList.add('js')
 
       try {
-        // Prerendered pages name their translation in data-twin.
         const twin = document.documentElement.dataset.twin
         const lang = localStorage.getItem('lang')
 
@@ -29,7 +28,6 @@
         }
       } catch (e) {}
 
-      // Cookieless audience measure, on the live site only so that local runs and tests are never counted.
       if (location.hostname === 'quentin-macq.dev') {
         const beacon = document.createElement('script')
         beacon.defer = true
@@ -47,7 +45,6 @@
     />
     <link rel="canonical" href="https://quentin-macq.dev/" />
 
-    <!-- Open Graph / social previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quentin-macq.dev/" />
     <meta property="og:title" content="Quentin Macq — Développeur full-stack" />

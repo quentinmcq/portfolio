@@ -33,8 +33,6 @@ interface LlmsSource {
   sites: Record<string, string | undefined>
 }
 
-// https://llmstxt.org: a Markdown digest of the site, written from the English messages
-// so that it never drifts from the pages.
 export function llmsTxt(source: LlmsSource): string {
   const { contacts, french, home, messages, sites } = source
   const featured = messages.experience.featured

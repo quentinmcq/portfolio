@@ -29,7 +29,6 @@ export class PresenceCounter extends DurableObject<unknown> {
     return new Response(null, { status: 101, webSocket: client })
   }
 
-  // Pings are answered without waking the object; anything else is not part of the protocol.
   override webSocketMessage(ws: WebSocket): void {
     this.close(ws, POLICY_VIOLATION, 'Unexpected message')
     this.scheduleBroadcast()
@@ -49,8 +48,6 @@ export class PresenceCounter extends DurableObject<unknown> {
     return this.ctx.getWebSockets().filter((ws) => ws.readyState === WS_OPEN)
   }
 
-  // Arrivals and departures within a second share one broadcast, so a burst of connections
-  // costs one message per visitor instead of one per visitor and per connection.
   private scheduleBroadcast(): void {
     if (this.broadcastTimer) {
       return

@@ -1,7 +1,6 @@
 <template>
   <ul class="tool-list" :class="`tool-list--${size}`">
     <li v-for="label in labels" :key="label" class="tool-list__item">
-      <!-- A link without an address is one search engines cannot follow: unknown tools stay plain text. -->
       <a
         v-if="tool(label).link"
         class="tool-list__link"

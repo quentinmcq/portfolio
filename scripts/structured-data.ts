@@ -40,7 +40,6 @@ interface ProjectData extends Context {
   project: ListedProject & { slug: string }
 }
 
-// Schools named in the background section (« IUT · Lens », « … · EPSI Lille »).
 const SCHOOLS = ['IUT de Lens', 'EPSI Lille']
 
 export function homeStructuredData(data: HomeData): string {

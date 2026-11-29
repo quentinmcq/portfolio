@@ -178,7 +178,6 @@ function head(page: Page): (html: string) => string {
   return (source) => {
     let html = source
 
-    // The inline script reads data-twin to honour a stored language choice on any page.
     html = swap(
       html,
       '<html lang="fr"',
@@ -234,7 +233,6 @@ for (const page of pages) {
 
   injected += markup.length
 
-  // Head first, so that no visible text of the page can match a head value.
   const html = swap(head(page)(template), MARKER, MARKER + markup)
 
   htmlKB = Math.max(htmlKB, gzipKB(html))
@@ -251,8 +249,6 @@ for (const page of pages) {
   writeFileSync(new URL('index.html', outDir), html)
 }
 
-// The day the content last changed, not the build date: a dependency update redeploys the site
-// without changing a word. A shallow clone cannot tell, so the sitemap then leaves lastmod out.
 function contentLastModified(): string | undefined {
   try {
     const git = (...args: string[]) =>

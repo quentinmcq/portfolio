@@ -1,6 +1,5 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 
-// Matches the delay of the reveal-fallback animation in _global.scss.
 const REVEAL_FALLBACK_MS = 3_000
 
 export function useRevealOnScroll() {

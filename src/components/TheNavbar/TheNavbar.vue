@@ -98,7 +98,6 @@ const sections = useMessageList<MenuItem>('menu')
 const onProject = computed(() => !!route.value.slug)
 const homePath = computed(() => routePath({ locale: route.value.locale }))
 
-// A project page has none of the home sections: its menu leads back to them.
 const menu = computed(() =>
   onProject.value
     ? sections.value.map((item) => ({ ...item, link: `${homePath.value}${item.link}` }))
