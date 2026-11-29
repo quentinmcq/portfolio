@@ -12,13 +12,13 @@ interface CaseFigure {
   width: number
 }
 
-export interface ProjectCase {
+export interface CaseStudy {
   figure: CaseFigure
   site?: string
   slug: string
 }
 
-export const CASES: ProjectCase[] = [
+export const CASES: CaseStudy[] = [
   {
     figure: { frame: 'phone', height: 1800, src: pokebrawlShot, width: 840 },
     site: 'https://pokebrawl.fr',
@@ -47,3 +47,7 @@ export const CASES: ProjectCase[] = [
     slug: 'bomberman'
   }
 ]
+
+export function findCase(slug?: string): CaseStudy | undefined {
+  return CASES.find((entry) => entry.slug === slug)
+}

@@ -98,7 +98,7 @@ import { useI18n } from 'vue-i18n'
 
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import ToolList from '@/components/ToolList/ToolList.vue'
-import { CASES } from '@/data/cases'
+import { findCase } from '@/data/cases'
 import { route, routePath } from '@/routes'
 import type { Project } from '@/types/Project'
 
@@ -111,7 +111,7 @@ const { item, standalone = false } = defineProps<{ item: Project; standalone?: b
 
 const { tm } = useI18n()
 
-const entry = CASES.find((candidate) => candidate.slug === item.slug)
+const entry = findCase(item.slug)
 
 function caseList<T>(field: 'facts' | 'paragraphs'): T[] {
   return entry ? (tm(`project.cases.${entry.slug}.${field}`) as T[]) : []

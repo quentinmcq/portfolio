@@ -1,4 +1,4 @@
-import { shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
 
 import { LOCALE_PATHS, localeFromPath, type Locale } from '@/i18n'
 
@@ -10,6 +10,8 @@ export interface Route {
 }
 
 export const route = shallowRef<Route>({ locale: 'fr' })
+
+export const homePath = computed(() => routePath({ locale: route.value.locale }))
 
 export function setRoute(next: Route) {
   route.value = next

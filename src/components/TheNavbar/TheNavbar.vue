@@ -85,7 +85,7 @@ import { useActiveSection } from '@/composables/active-section'
 import { useMessageList } from '@/composables/message-list'
 import { useTheme } from '@/composables/theme'
 import { useWindowScroll } from '@/composables/window-scroll'
-import { route, routePath } from '@/routes'
+import { homePath, route } from '@/routes'
 
 import TheNavDrawer from './TheNavDrawer/TheNavDrawer.vue'
 
@@ -96,7 +96,6 @@ const { y } = useWindowScroll()
 const sections = useMessageList<MenuItem>('menu')
 
 const onProject = computed(() => !!route.value.slug)
-const homePath = computed(() => routePath({ locale: route.value.locale }))
 
 const menu = computed(() =>
   onProject.value

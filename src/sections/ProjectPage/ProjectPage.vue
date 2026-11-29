@@ -35,19 +35,15 @@ import type { Project } from '@/types/Project'
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import ProjectCase from '@/components/ProjectCase/ProjectCase.vue'
 import { useMessageList } from '@/composables/message-list'
-import { CASES } from '@/data/cases'
-import { route, routePath } from '@/routes'
+import { findCase } from '@/data/cases'
+import { homePath, route, routePath } from '@/routes'
 
 const { item } = defineProps<{ item: Project }>()
 
 const projects = useMessageList<Project>('project.list')
 
-const homePath = computed(() => routePath({ locale: route.value.locale }))
-
 const others = computed(() =>
-  projects.value.filter(
-    (project) => project.slug !== item.slug && CASES.some((entry) => entry.slug === project.slug)
-  )
+  projects.value.filter((project) => project.slug !== item.slug && findCase(project.slug))
 )
 </script>
 
