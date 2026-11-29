@@ -35,6 +35,8 @@ const MOON_CRATERS: [number, number, number][] = [
 ]
 
 const MAX_CELLS = 12000
+const CELL_WIDTH = 0.6
+const CELL_HEIGHT = 1.05
 const TARGET_FPS = 30
 const STATIC_T = 7.3
 
@@ -127,20 +129,11 @@ export function useAsciiBackdrop(
     interval = 1000 / (small ? 24 : TARGET_FPS)
 
     fontSize = small ? 18 : 16
-    cellW = fontSize * 0.6
-    cellH = fontSize * 1.05
-    let c = Math.ceil(w / cellW)
-    let r = Math.ceil(h / cellH)
-    if (c * r > MAX_CELLS) {
-      const k = Math.sqrt((c * r) / MAX_CELLS)
-      fontSize *= k
-      cellW = fontSize * 0.6
-      cellH = fontSize * 1.05
-      c = Math.ceil(w / cellW)
-      r = Math.ceil(h / cellH)
+    fitGrid(w, h)
+    if (cols * rows > MAX_CELLS) {
+      fontSize *= Math.sqrt((cols * rows) / MAX_CELLS)
+      fitGrid(w, h)
     }
-    cols = c
-    rows = r
 
     const dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(w * dpr)
@@ -168,6 +161,13 @@ export function useAsciiBackdrop(
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.textBaseline = 'top'
     ctx.font = `${fontSize}px ${FONT_STACK}`
+  }
+
+  function fitGrid(w: number, h: number) {
+    cellW = fontSize * CELL_WIDTH
+    cellH = fontSize * CELL_HEIGHT
+    cols = Math.ceil(w / cellW)
+    rows = Math.ceil(h / cellH)
   }
 
   function buildMoon(w: number, h: number) {
