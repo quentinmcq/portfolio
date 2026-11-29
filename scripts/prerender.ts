@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
@@ -9,6 +8,7 @@ import type { Project } from '../src/types/Project'
 
 import { llmsTxt } from './llms'
 import { homeStructuredData, projectStructuredData } from './structured-data'
+import { sitemapXml } from './sitemap'
 import { swapper } from './swap'
 
 const SITE = 'https://quentin-macq.dev'
@@ -236,47 +236,9 @@ for (const page of pages) {
   writeFileSync(new URL('index.html', outDir), html)
 }
 
-function contentLastModified(): string | undefined {
-  try {
-    const git = (...args: string[]) =>
-      execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-
-    if (git('rev-parse', '--is-shallow-repository') !== 'false') {
-      return undefined
-    }
-
-    return (
-      git('log', '-1', '--format=%cs', '--', 'src/locales', 'src/data', 'src/assets') || undefined
-    )
-  } catch {
-    return undefined
-  }
-}
-
-const lastmod = contentLastModified()
-
-const urls = pages
-  .map(({ route }) =>
-    [
-      '  <url>',
-      `    <loc>${url(route)}</loc>`,
-      ...LOCALES.map(
-        (alt) =>
-          `    <xhtml:link rel="alternate" hreflang="${alt}" href="${url({ ...route, locale: alt })}" />`
-      ),
-      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
-      '  </url>'
-    ].join('\n')
-  )
-  .join('\n')
-
 writeFileSync(
   new URL('sitemap.xml', distUrl),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls}
-</urlset>
-`
+  sitemapXml({ locales: LOCALES, routes: pages.map((page) => page.route), url })
 )
 
 writeFileSync(
