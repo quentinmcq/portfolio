@@ -7,7 +7,7 @@ import fr from './fr'
 
 type Entry = [path: string, value: unknown]
 
-const FIGURE_KEYS = ['figure-meta', 'figure-title']
+const FIGURE_KEYS = ['figure-alt', 'figure-meta', 'figure-title']
 
 const locales = { en, fr }
 const projects = fr.project.list as unknown as { slug?: string; title: string }[]
@@ -66,8 +66,6 @@ describe('project cases', () => {
         expect(typeof block?.lede).toBe('string')
         expect(Array.isArray(block?.paragraphs)).toBe(true)
         expect(Array.isArray(block?.facts)).toBe(true)
-
-        expect(typeof block?.['figure-alt'], `${locale} — ${entry.slug}`).toBe('string')
 
         for (const key of FIGURE_KEYS) {
           expect(typeof block?.[key], `${locale} — ${entry.slug} — ${key}`).toBe('string')

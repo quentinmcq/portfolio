@@ -12,8 +12,8 @@ function observe() {
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) active.value = (entry.target as HTMLElement).id
-        else if (active.value === (entry.target as HTMLElement).id) active.value = ''
+        if (entry.isIntersecting) active.value = entry.target.id
+        else if (active.value === entry.target.id) active.value = ''
       }
     },
     { rootMargin: ACTIVE_BAND, threshold: 0 }

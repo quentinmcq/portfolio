@@ -1,12 +1,11 @@
 <template>
-  <article class="featured-card" :class="{ 'featured-card--linked': !!linkHref }" data-reveal>
+  <article class="featured-card" data-reveal>
     <header class="featured-card__head">
       <span class="featured-card__eyebrow">{{ eyebrow }}</span>
 
       <span class="featured-card__meta">
-        <span v-if="period" class="featured-card__period">{{ period }}</span>
+        <span class="featured-card__period">{{ period }}</span>
         <a
-          v-if="linkHref"
           :href="linkHref"
           target="_blank"
           rel="noopener"
@@ -20,7 +19,7 @@
 
     <div class="featured-card__body">
       <h3 class="featured-card__title">{{ title }}<span class="featured-card__stop">.</span></h3>
-      <p v-if="description" class="featured-card__description">
+      <p class="featured-card__description">
         {{ description }}
       </p>
     </div>
@@ -29,12 +28,13 @@
 
 <script setup lang="ts">
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
-const { description, eyebrow, linkHref, linkLabel, period, title } = defineProps<{
-  description?: string
+
+defineProps<{
+  description: string
   eyebrow: string
-  linkHref?: string
-  linkLabel?: string
-  period?: string
+  linkHref: string
+  linkLabel: string
+  period: string
   title: string
 }>()
 </script>

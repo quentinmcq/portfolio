@@ -7,8 +7,10 @@ const BROWSERS_SHOWN = 6
 
 const { values: options } = parseArgs({ options: { days: { type: 'string', default: '7' } } })
 const days = Number(options.days)
-if (!Number.isInteger(days) || days < 1 || days > 30)
+
+if (!Number.isInteger(days) || days < 1 || days > 30) {
   throw new Error('Usage : bun run stats [--days 7] (30 au plus)')
+}
 
 interface StatusCount {
   edgeResponseStatus: number
@@ -44,8 +46,11 @@ async function cloudflare<Result>(path: string, init?: RequestInit): Promise<Res
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
   })
   const body = (await response.json()) as { errors?: { message: string }[] | null } & Result
-  if (!response.ok || body.errors?.length)
+
+  if (!response.ok || body.errors?.length) {
     throw new Error(body.errors?.map((error) => error.message).join('\n'))
+  }
+
   return body
 }
 
@@ -53,11 +58,16 @@ const { result: zones } = await cloudflare<{ result: { id: string; account: { id
   `/zones?name=${HOST}`
 )
 const zone = zones[0]
-if (!zone) throw new Error(`Zone ${HOST} introuvable pour ce compte Wrangler`)
+
+if (!zone) {
+  throw new Error(`Zone ${HOST} introuvable pour ce compte Wrangler`)
+}
 
 const shownDays = Array.from({ length: days }, (_, index) => {
   const date = new Date()
+
   date.setUTCDate(date.getUTCDate() - (days - 1 - index))
+
   return date.toISOString().slice(0, 10)
 })
 
@@ -121,21 +131,26 @@ console.info(
 )
 for (const [label, valueOf] of ROWS) {
   const values = shownDays.map(valueOf)
+
   console.info(
     `${label.padEnd(labelWidth)}${values.map(cell).join('')}${cell(values.reduce((a, b) => a + b, 0))}`
   )
 }
 
 const browsers = new Map<string, number>()
-for (const { sum } of zoneDays)
-  for (const { uaBrowserFamily, pageViews } of sum.browserMap)
+
+for (const { sum } of zoneDays) {
+  for (const { uaBrowserFamily, pageViews } of sum.browserMap) {
     browsers.set(uaBrowserFamily, (browsers.get(uaBrowserFamily) ?? 0) + pageViews)
+  }
+}
 
 console.info('\nPages vues par navigateur (bots compris)')
 for (const [browser, pageViews] of [...browsers]
   .sort((a, b) => b[1] - a[1])
-  .slice(0, BROWSERS_SHOWN))
+  .slice(0, BROWSERS_SHOWN)) {
   console.info(`${String(pageViews).padStart(6)}  ${browser}`)
+}
 
 console.info(
   '\nLe compteur live s’ouvre dans chaque navigateur qui exécute la page : c’est la mesure la plus proche des visiteurs réels.\n'

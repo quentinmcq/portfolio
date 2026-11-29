@@ -52,11 +52,11 @@
 </template>
 
 <script setup lang="ts">
-import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import { nextTick, useTemplateRef, watch } from 'vue'
 
 import type { MenuItem } from '@/types/MenuItem'
 
+import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import { CONTACTS } from '@/data/contacts'
 
 const { open } = defineProps<{
