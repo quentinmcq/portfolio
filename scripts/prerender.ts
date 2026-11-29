@@ -3,30 +3,20 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
+import type { Locale } from '../src/i18n'
+import type { Route } from '../src/routes'
+import type { Project } from '../src/types/Project'
+
 import { llmsTxt } from './llms'
-import {
-  type CaseEntry,
-  type Contacts,
-  homeStructuredData,
-  type ListedProject,
-  type Messages,
-  projectStructuredData
-} from './structured-data'
+import { homeStructuredData, projectStructuredData } from './structured-data'
 import { swapper } from './swap'
 
 const SITE = 'https://quentin-macq.dev'
 const MARKER = '<div id="app">'
 
-const LOCALES = ['fr', 'en'] as const
+const LOCALES: Locale[] = ['fr', 'en']
 
 const BUDGET_KB = { html: 20, js: 70 }
-
-type Locale = (typeof LOCALES)[number]
-
-interface Route {
-  locale: Locale
-  slug?: string
-}
 
 interface LocaleMeta {
   description: string
@@ -77,12 +67,9 @@ const META: Record<Locale, LocaleMeta> = {
 const swap = swapper('prerender: dist/index.html')
 
 const serverEntry = new URL('../dist-server/entry-server.js', import.meta.url)
-const { CASES, CONTACTS, render, routePath, ...messages } = (await import(serverEntry.href)) as {
-  CASES: CaseEntry[]
-  CONTACTS: Contacts
-  render: (route: Route) => Promise<string>
-  routePath: (route: Route) => string
-} & Record<Locale, Messages>
+const { CASES, CONTACTS, render, routePath, ...messages } = (await import(
+  serverEntry.href
+)) as typeof import('../src/entry-server')
 
 const sites = Object.fromEntries(CASES.map((entry) => [entry.slug, entry.site]))
 
@@ -127,7 +114,7 @@ function pagesOf(locale: Locale): Page[] {
     projectUrl: (slug: string) => url({ locale, slug }),
     site: SITE
   }
-  const projects = messages[locale].project.list as ListedProject[]
+  const projects = messages[locale].project.list as Project[]
   const ledes = messages[locale].project.cases as Record<string, { lede: string }>
 
   const home: Page = {

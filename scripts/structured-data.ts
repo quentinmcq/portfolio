@@ -1,29 +1,13 @@
+import type { CaseStudy } from '../src/data/cases'
+import type { CONTACTS } from '../src/data/contacts'
 import type fr from '../src/locales/fr'
+import type { Project } from '../src/types/Project'
 
 export type Messages = typeof fr
 
-export interface Contacts {
-  email: string
-  github: string
-  linkedin: string
-}
-
-export interface CaseEntry {
-  figure: { src: string }
-  site?: string
-  slug: string
-}
-
-export interface ListedProject {
-  link?: string
-  slug?: string
-  title: string
-  year: string
-}
-
 interface Context {
-  cases: CaseEntry[]
-  contacts: Contacts
+  cases: CaseStudy[]
+  contacts: typeof CONTACTS
   homeUrl: string
   locale: string
   messages: Messages
@@ -37,14 +21,14 @@ interface HomeData extends Context {
 }
 
 interface ProjectData extends Context {
-  project: ListedProject & { slug: string }
+  project: Project & { slug: string }
 }
 
 const SCHOOLS = ['IUT de Lens', 'EPSI Lille']
 
 export function homeStructuredData(data: HomeData): string {
   const { contacts, homeUrl, locale, messages, site } = data
-  const projects = messages.project.list as ListedProject[]
+  const projects = messages.project.list as Project[]
 
   return jsonLd([
     {
@@ -112,7 +96,7 @@ export function projectStructuredData(data: ProjectData): string {
   ])
 }
 
-function creativeWork(context: Context, project: ListedProject) {
+function creativeWork(context: Context, project: Project) {
   const { cases, locale, messages, site } = context
   const entry = cases.find((candidate) => candidate.slug === project.slug)
   const ledes = messages.project.cases as Record<string, { lede: string }>

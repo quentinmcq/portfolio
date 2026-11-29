@@ -1,31 +1,12 @@
+import type { CONTACTS } from '../src/data/contacts'
+import type { Experience } from '../src/types/Experience'
+import type { Project } from '../src/types/Project'
+import type { Skill } from '../src/types/Skill'
+
 import type { Messages } from './structured-data'
 
-interface Contacts {
-  email: string
-  github: string
-  linkedin: string
-}
-
-interface Experience {
-  kind?: string
-  location: string
-  subtitle?: string
-  title: string
-  year: string
-}
-
-interface Project {
-  chips?: string[]
-  kind: string
-  link?: string
-  slug?: string
-  status?: string
-  title: string
-  year: string
-}
-
 interface LlmsSource {
-  contacts: Contacts
+  contacts: typeof CONTACTS
   french: string
   home: string
   messages: Messages
@@ -39,7 +20,7 @@ export function llmsTxt(source: LlmsSource): string {
   const background = messages.experience.list as Experience[]
   const projects = messages.project.list as Project[]
   const cases = messages.project.cases as Record<string, { lede: string }>
-  const skills = messages.skill.list as { content: string[]; label: string }[]
+  const skills = messages.skill.list as Skill[]
 
   const projectLines = projects.map((project) => {
     const site = project.slug ? sites[project.slug] : undefined
