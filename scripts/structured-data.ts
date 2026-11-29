@@ -31,12 +31,12 @@ interface Context {
   site: string
 }
 
-export interface HomeData extends Context {
+interface HomeData extends Context {
   jobTitle: string
   knowsAbout: string[]
 }
 
-export interface ProjectData extends Context {
+interface ProjectData extends Context {
   project: ListedProject & { slug: string }
 }
 

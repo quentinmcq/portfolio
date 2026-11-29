@@ -5,7 +5,7 @@ import pokedateShot from '@/assets/cases/pokedate.webp'
 import portfolioShot from '@/assets/cases/portfolio.webp'
 import wizardTombShot from '@/assets/cases/wizard-tomb.webp'
 
-export interface CaseFigure {
+interface CaseFigure {
   frame: 'phone' | 'plain'
   height: number
   src: string

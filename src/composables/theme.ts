@@ -1,6 +1,6 @@
 import { readonly, ref } from 'vue'
 
-export type Theme = 'dark' | 'light'
+type Theme = 'dark' | 'light'
 
 const STORAGE_KEY = 'theme'
 const THEME_COLOR: Record<Theme, string> = { dark: '#0d0d10', light: '#f5f1e8' }

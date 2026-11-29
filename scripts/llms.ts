@@ -24,7 +24,7 @@ interface Project {
   year: string
 }
 
-export interface LlmsSource {
+interface LlmsSource {
   contacts: Contacts
   french: string
   home: string
