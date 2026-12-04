@@ -58,7 +58,16 @@ test.describe('prerendered documents', () => {
     expect(response.ok()).toBe(true)
     expect(text).toMatch(/^# Quentin Macq\n/)
     expect(text).toContain('Site: https://pokebrawl.fr')
-    expect(text).toContain('Email: contact@quentin-macq.dev')
+    expect(text).toContain('Email: portfolio [at] quentin-macq.dev')
+  })
+
+  test('never writes the email address whole in the HTML', async ({ request }) => {
+    for (const path of ['/', '/en/', '/projets/pokebrawl/']) {
+      const html = await (await request.get(path)).text()
+
+      expect(html, path).not.toMatch(/[\w.+-]+@quentin-macq\.dev/)
+      expect(html, path).not.toContain('mailto:')
+    }
   })
 
   test('lists both languages in the sitemap', async ({ request }) => {
@@ -138,6 +147,15 @@ test.describe('language', () => {
 })
 
 test.describe('interface', () => {
+  test('builds the email link once the page runs', async ({ page }) => {
+    await page.goto('/')
+
+    const link = page.locator('.contact__email')
+
+    await expect(link).toHaveAttribute('href', 'mailto:portfolio@quentin-macq.dev')
+    await expect(link).toHaveText('portfolio@quentin-macq.dev')
+  })
+
   test('keeps the chosen theme after a reload', async ({ page }) => {
     await page.goto('/')
 

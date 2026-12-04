@@ -69,7 +69,7 @@ export function llmsTxt(source: LlmsSource): string {
     '',
     `## ${messages.contact['main-title']}`,
     '',
-    `- Email: ${contacts.email}`,
+    `- Email: ${contacts.email.user} [at] ${contacts.email.domain}`,
     `- GitHub: ${contacts.github}`,
     `- LinkedIn: ${contacts.linkedin}`,
     ''

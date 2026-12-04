@@ -4,8 +4,11 @@
       <CategoryTitle class="spread__head" section="contact" />
 
       <div class="spread__body">
-        <a class="contact__email" :href="`mailto:${CONTACTS.email}`" data-reveal>
-          <span>{{ CONTACTS.email }}</span>
+        <a class="contact__email" :href="address && `mailto:${address}`" data-reveal>
+          <span v-if="address">{{ address }}</span>
+          <span v-else
+            >{{ CONTACTS.email.user }}<span class="contact__at" />{{ CONTACTS.email.domain }}</span
+          >
           <ArrowIcon :stroke-width="1.4" />
         </a>
 
@@ -37,6 +40,13 @@
 import ArrowIcon from '@/components/ArrowIcon/ArrowIcon.vue'
 import CategoryTitle from '@/components/CategoryTitle/CategoryTitle.vue'
 import { CONTACTS } from '@/data/contacts'
+import { onMounted, ref } from 'vue'
+
+const address = ref<string>()
+
+onMounted(() => {
+  address.value = `${CONTACTS.email.user}@${CONTACTS.email.domain}`
+})
 </script>
 
 <style lang="scss" src="./contact-section.scss" scoped />

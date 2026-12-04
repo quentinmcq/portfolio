@@ -40,7 +40,6 @@ export function homeStructuredData(data: HomeData): string {
         addressRegion: 'Hauts-de-France'
       },
       alumniOf: SCHOOLS.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
-      email: `mailto:${contacts.email}`,
       image: `${site}/og.png`,
       jobTitle: data.jobTitle,
       knowsAbout: data.knowsAbout,

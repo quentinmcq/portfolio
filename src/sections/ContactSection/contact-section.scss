@@ -39,6 +39,10 @@
     }
   }
 
+  &__at::before {
+    content: '@';
+  }
+
   &__channels {
     display: flex;
     flex-wrap: wrap;
