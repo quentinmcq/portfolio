@@ -34,12 +34,12 @@
     "axe-core": "^4.14.1",
     "sass-embedded": "^1.108.2",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4000",
-    "vite-plus": "^1.11.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001",
+    "vite-plus": "^1.11.1",
     "wrangler": "^4.158.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001"
   },
   "packageManager": "bun@1.4.5"
 }
