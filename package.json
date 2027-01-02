@@ -23,10 +23,10 @@
   },
   "dependencies": {
     "vue": "^3.6.0-rc.21",
-    "vue-i18n": "^12.0.0-alpha.28"
+    "vue-i18n": "^12.0.0-alpha.30"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261229.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
