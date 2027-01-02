@@ -8,6 +8,7 @@
     ":automergeStableNonMajor",
     "helpers:pinGitHubActionDigests"
   ],
+  "minimumReleaseAge": "1 day",
   "rangeStrategy": "bump",
   "rebaseWhen": "conflicted",
   "automerge": true,
